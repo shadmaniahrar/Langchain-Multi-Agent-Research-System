@@ -14,7 +14,7 @@ load_dotenv()
 
 tavily = TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
 
-
+# WEB SEARCH TOOL:
 @tool
 def web_search(query: str) -> str:
     """Search the web for recent and reliable information on a topic."""
@@ -30,10 +30,7 @@ def web_search(query: str) -> str:
 
     return "\n----\n".join(out)
 
-
-
 # WEB SCRAPING TOOL:
-
 @tool
 def scrape_webpage(url: str, max_chars: int = 2000) -> str:
     """Fetch a webpage and extract clean readable text using BeautifulSoup."""
